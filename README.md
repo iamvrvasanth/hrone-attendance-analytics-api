@@ -73,6 +73,20 @@ uvicorn app.main:app --port 8000
 
 Open http://127.0.0.1:8000/docs for Swagger UI. The application reads `MONGO_URI` and `MONGO_DB` from the environment; defaults should only be used for local development.
 
+## Web frontend
+
+The React dashboard lives in `frontend/` and uses the API endpoints documented below. For local development, it proxies `/api` requests to the deployed demo API by default, so no browser CORS configuration is needed:
+
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+
+Open the URL printed by Vite (normally http://localhost:5173). To use a local backend instead, create `frontend/.env` from `.env.example` and set `API_PROXY_TARGET=http://127.0.0.1:8000`.
+
+For Vercel, deploy with the project root set to `frontend/`. Its `vercel.json` forwards `/api/*` requests through Vercel to the existing HTTP-only demo API, keeping API calls same-origin in the browser. The backend currently has no HTTPS endpoint; do not set `VITE_API_BASE_URL` to that HTTP URL in a production browser, as browsers block mixed-content requests. If the backend is later served over HTTPS and called directly from another origin, set `FRONTEND_ORIGINS` on the backend to a comma-separated list of exact frontend origins.
+
 ## API overview
 
 | Method | Endpoint | Purpose |

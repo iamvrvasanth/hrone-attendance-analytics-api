@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "http://hrone-attendance-api-env.eba-xdrej3yr.eu-north-1.elasticbeanstalk.com/:path*"
+    }
+  ]
+}

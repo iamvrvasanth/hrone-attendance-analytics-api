@@ -11,3 +11,8 @@ __pycache__/
 .coverage
 htmlcov/
 .vscode/
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
